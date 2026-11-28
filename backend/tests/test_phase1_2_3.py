@@ -370,6 +370,39 @@ class TestPhase123Consolidated(unittest.TestCase):
         self.assertEqual(hist.status_code, 200)
         self.assertGreaterEqual(len(hist.json()["audits"]), 1)
 
+    def test_17_contact_form_validation_honeypot_and_email_graceful_skip(self):
+        from email_service import send_enquiry_notification
+
+        # Missing RESEND_API_KEY gracefully skips without raising
+        orig_key = os.environ.pop("RESEND_API_KEY", None)
+        try:
+            self.assertFalse(send_enquiry_notification({"id": "e1", "name": "Test", "email": "t@t.com", "message": "Hi"}))
+        finally:
+            if orig_key is not None:
+                os.environ["RESEND_API_KEY"] = orig_key
+
+        # Honeypot filled -> 400
+        bot = self.client.post(
+            "/api/contact",
+            json={"name": "Bot", "email": "bot@example.com", "message": "Spam", "website": "http://spam.example"},
+        )
+        self.assertEqual(bot.status_code, 400)
+
+        # need > 120 chars (PostgreSQL VARCHAR(120) guard) -> 422
+        over = self.client.post(
+            "/api/contact",
+            json={"name": "Alice", "email": "alice@example.com", "need": "x" * 121, "message": "Hello"},
+        )
+        self.assertEqual(over.status_code, 422)
+
+        # Valid enquiry succeeds with 201 and saves in isolated store
+        ok = self.client.post(
+            "/api/contact",
+            json={"name": "Bob", "email": "bob@example.com", "need": "AI Automation", "message": "Scope call"},
+        )
+        self.assertEqual(ok.status_code, 201)
+        self.assertEqual(ok.json()["name"], "Bob")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

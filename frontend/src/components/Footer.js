@@ -51,7 +51,7 @@ export default function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
               Applied AI and software engineering for companies that need results they can measure.
             </p>
-            <form onSubmit={subscribe} className="mt-6 flex flex-col xs:flex-row max-w-sm gap-2" data-testid="newsletter-form">
+            <form onSubmit={subscribe} className="mt-6 flex flex-col sm:flex-row max-w-sm gap-2" data-testid="newsletter-form">
               <input
                 type="email"
                 aria-label="Email address"

@@ -14,6 +14,7 @@ import About from "@/pages/About";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/NotFound";
 import AdminRoutes from "@/admin/AdminRoutes";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { trackCroEvent } from "@/lib/croTracker";
 
 const SITE = "Cortenex AI";
@@ -108,6 +109,7 @@ function AppContent() {
         <AnimatedRoutes />
       </div>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }

@@ -37,7 +37,7 @@ export default function Navbar() {
         className="fixed inset-x-0 top-0 z-50 border-b border-[#2E9BFF]/15 bg-[#03060C]/80 backdrop-blur-xl"
         data-testid="navbar"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 md:px-10">
           <Link to="/" className="flex items-center gap-3" data-testid="nav-logo" aria-label="Cortenex AI home">
             <Logo />
             <span className="font-display text-lg font-bold tracking-tight text-white">Cortenex AI</span>
@@ -106,7 +106,7 @@ export default function Navbar() {
                 <X size={26} />
               </button>
             </div>
-            <nav className="flex flex-col gap-1 px-6 pt-8" aria-label="Mobile">
+            <nav className="flex flex-col gap-1 px-6 pt-8 pb-8 max-h-[calc(100svh-72px)] overflow-y-auto" aria-label="Mobile">
               {[...LINKS, { label: "Contact", path: "/contact" }].map((l, i) => (
                 <motion.div
                   key={l.path}

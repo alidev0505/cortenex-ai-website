@@ -61,7 +61,7 @@ function CaseStudyContent({ base, detail, index, nextProject, slug }) {
     ["02", "The approach", detail.story?.approach],
     ["03", "The outcome", detail.story?.outcome],
   ];
-  const chapters = rawChapters.filter(([,, text]) => text && typeof text === "string" && text.trim().length > 0);
+  const chapters = rawChapters.filter(([, , text]) => text && typeof text === "string" && text.trim().length > 0);
 
   const pageTitle = base.seo_title || base.seoTitle || `${base.title} — Cortenex AI Case Study`;
   const pageDescription =
@@ -291,7 +291,7 @@ function CaseStudyContent({ base, detail, index, nextProject, slug }) {
                 const l = Array.isArray(m) ? m[1] : (m.label ?? m.l ?? "");
                 const note = Array.isArray(m) ? m[2] : (m.note ?? "");
                 return (
-                  <Reveal key={`${l}-${i}`} delay={i * 0.08} className="bg-[#060C18] p-8" data-testid={`case-metric-${i}`}>
+                  <Reveal key={`${l}-${i}`} delay={i * 0.08} className="bg-[#060C18] p-5 sm:p-8" data-testid={`case-metric-${i}`}>
                     <div className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                       {v}
                     </div>
@@ -458,7 +458,7 @@ export default function CaseStudy() {
           setAllProjects(data.projects);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     return () => {
       isMounted = false;

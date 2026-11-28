@@ -128,7 +128,7 @@ export default function About() {
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {VALUES.map(([t, d], i) => (
               <Reveal key={t} delay={i * 0.06}>
-                <div className="bento-card h-full rounded-2xl p-7" data-testid={`value-${i}`}>
+                <div className="bento-card h-full rounded-2xl p-5 sm:p-7" data-testid={`value-${i}`}>
                   <h3 className="font-display text-xl font-semibold tracking-tight">{t}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{d}</p>
                 </div>
@@ -149,7 +149,7 @@ export default function About() {
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {PROCESS.map((p, i) => (
               <Reveal key={p.step} delay={i * 0.08}>
-                <div className="bento-card flex h-full flex-col rounded-2xl p-7" data-testid={`process-step-${i}`}>
+                <div className="bento-card flex h-full flex-col rounded-2xl p-5 sm:p-7" data-testid={`process-step-${i}`}>
                   <div className="flex items-center justify-between">
                     <span className="font-mono2 text-xs text-[#2E9BFF]">{p.step}</span>
                     <span className="rounded-full border border-[#2E9BFF]/25 px-3 py-1 font-mono2 text-[11px] uppercase tracking-[0.16em] text-slate-400">{p.time}</span>

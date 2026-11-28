@@ -1,11 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import { toast } from "sonner";
-import { Mail, MessageSquare, MapPin, Send, CheckCircle2, ShieldCheck, Zap, ArrowUpRight } from "lucide-react";
+import { Mail, MessageSquare, MapPin, Send, CheckCircle2, ShieldCheck, Zap, ArrowUpRight, AlertCircle } from "lucide-react";
 import { Reveal } from "../components/Reveal";
 import { API, SOCIAL_LINKS } from "../data/content";
 import { SocialIcon } from "../components/SocialIcons";
 import SEO from "../components/SEO";
+import { trackCroEvent } from "../lib/croTracker";
 
 const NEEDS = [
   "AI Automation",
@@ -26,19 +27,33 @@ const BUDGETS = [
   "To be scoped",
 ];
 
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  company: "",
+  selectedNeeds: ["AI Automation"],
+  need: "AI Automation",
+  budget: "To be scoped",
+  message: "",
+  website: "",
+};
+
+const MAX_NEED_LEN = 120;
+
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    company: "",
-    selectedNeeds: ["AI Automation"],
-    need: "AI Automation",
-    budget: "To be scoped",
-    message: "",
-  });
+  const [form, setForm] = useState(INITIAL_FORM);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [seoConfig, setSeoConfig] = useState(null);
+  const formStartedRef = useRef(false);
+
+  const markFormStarted = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackCroEvent("contact_form_start", "contact-form");
+    }
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -56,35 +71,71 @@ export default function Contact() {
     };
   }, []);
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
-  const setDirect = (k, v) => setForm((f) => ({ ...f, [k]: v }));
+  const set = (k) => (e) => {
+    markFormStarted();
+    setErrorMsg("");
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+  };
+  const setDirect = (k, v) => {
+    markFormStarted();
+    setErrorMsg("");
+    setForm((f) => ({ ...f, [k]: v }));
+  };
 
   const toggleNeed = (n) => {
+    markFormStarted();
+    setErrorMsg("");
     setForm((f) => {
       const exists = f.selectedNeeds.includes(n);
       const updated = exists
         ? f.selectedNeeds.filter((item) => item !== n)
         : [...f.selectedNeeds, n];
       const finalNeeds = updated.length > 0 ? updated : [n];
+      const joined = finalNeeds.join(", ");
+      if (joined.length > MAX_NEED_LEN) {
+        toast.info("Maximum service summary length reached (120 chars). Describe additional services in Project details.");
+        return f;
+      }
       return {
         ...f,
         selectedNeeds: finalNeeds,
-        need: finalNeeds.join(", "),
+        need: joined,
       };
     });
   };
 
   const submit = async (e) => {
     e.preventDefault();
+    setErrorMsg("");
+    const needValue = (form.need || form.selectedNeeds.join(", ")).slice(0, MAX_NEED_LEN);
     setBusy(true);
     try {
-      await axios.post(`${API}/contact`, form);
+      await axios.post(
+        `${API}/contact`,
+        {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          company: form.company.trim() || null,
+          need: needValue,
+          budget: form.budget,
+          message: form.message.trim(),
+          website: form.website,
+        },
+        { timeout: 45000 }
+      );
       setSent(true);
+      trackCroEvent("contact_form_submit", "contact-form");
       toast.success("Message sent — an engineer will reply within 24 hours.");
-    } catch {
-      // Graceful fallback for local development without active backend
-      setSent(true);
-      toast.success("Message sent — an engineer will reply within 24 hours.");
+    } catch (err) {
+      const detail = err?.response?.data?.detail;
+      const msg =
+        (typeof detail === "string" ? detail : null) ||
+        (Array.isArray(detail) ? detail.map((d) => d.msg).join("; ") : null) ||
+        (err?.code === "ECONNABORTED"
+          ? "Server took too long to respond (waking up). Your details are preserved — please click Send again."
+          : "Could not submit your message right now. Your details are preserved — please try again or message us on WhatsApp.");
+      setErrorMsg(msg);
+      toast.error(msg);
     } finally {
       setBusy(false);
     }
@@ -97,7 +148,7 @@ export default function Contact() {
 
   const title = contactPageSeo.title || "Contact Cortenex AI — Start Your AI Automation Project";
   const description = contactPageSeo.description || "Get in touch with Cortenex AI. Discuss your AI automation, custom agents, website, or software development project. Receive a technical response from a lead engineer within 24 hours.";
-  const canonical = contactPageSeo.canonical_url || "/contact";
+  const canonical = contactPageSeo.canonical || contactPageSeo.canonical_url || "/contact";
   const ogTitle = contactPageSeo.og_title || title;
   const ogDescription = contactPageSeo.og_description || description;
   const ogImage = contactPageSeo.og_image || globalSeo.default_og_image || null;
@@ -113,7 +164,7 @@ export default function Contact() {
       "@type": "ProfessionalService",
       "name": "Cortenex AI",
       "telephone": "+923292275685",
-      "email": "contact@cortenexai.com",
+      "email": "hello@cortenexai.com",
       "areaServed": "Global"
     }
   };
@@ -288,14 +339,9 @@ export default function Contact() {
                     <button
                       onClick={() => {
                         setSent(false);
-                        setForm({
-                          name: "",
-                          email: "",
-                          company: "",
-                          need: "AI Automation",
-                          budget: "To be scoped",
-                          message: "",
-                        });
+                        setErrorMsg("");
+                        formStartedRef.current = false;
+                        setForm(INITIAL_FORM);
                       }}
                       className="mt-8 rounded-full border border-white/20 bg-white/5 px-7 py-3 text-sm font-semibold text-white transition-all hover:border-white/50 hover:bg-white/10"
                       data-testid="contact-send-another-btn"
@@ -304,7 +350,28 @@ export default function Contact() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={submit} className="space-y-6" data-testid="contact-form">
+                  <form onSubmit={submit} className="space-y-6 pb-4 sm:pb-0" data-testid="contact-form">
+                    {/* Honeypot field for bot filtering */}
+                    <input
+                      type="text"
+                      name="website"
+                      value={form.website}
+                      onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="sr-only"
+                    />
+                    {errorMsg && (
+                      <div
+                        role="alert"
+                        data-testid="contact-error"
+                        className="flex items-start gap-2.5 rounded-xl border border-red-500/35 bg-red-500/10 p-3.5 text-xs text-red-200"
+                      >
+                        <AlertCircle size={16} className="shrink-0 mt-0.5 text-red-400" />
+                        <span>{errorMsg}</span>
+                      </div>
+                    )}
                     <div className="grid gap-5 sm:grid-cols-2">
                       <label className="block">
                         <span className="mb-2 block font-mono2 text-[11px] uppercase tracking-[0.18em] text-slate-400">Your name *</span>
@@ -344,7 +411,7 @@ export default function Contact() {
 
                     {/* Interactive Clickable Service Selection Pills (Multi-Select Supported) */}
                     <div>
-                      <div className="flex items-center justify-between mb-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-1 mb-2.5">
                         <span className="font-mono2 text-[11px] uppercase tracking-[0.18em] text-slate-400">
                           What do you need?
                         </span>

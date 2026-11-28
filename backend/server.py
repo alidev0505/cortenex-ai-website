@@ -1,6 +1,6 @@
 import asyncio
 from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query, Response, Request, HTTPException, status
+from fastapi import FastAPI, APIRouter, Query, Response, Request, HTTPException, BackgroundTasks, status
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 
 from admin_db import admin_db
 from rate_limit import public_form_limiter
+from email_service import send_enquiry_notification
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -74,9 +75,10 @@ class EnquiryCreate(BaseModel):
     name: str = Field(min_length=1, max_length=120)
     email: EmailStr
     company: Optional[str] = Field(default=None, max_length=160)
-    need: Optional[str] = Field(default="Not sure yet", max_length=80)
+    need: Optional[str] = Field(default="Not sure yet", max_length=120)
     budget: Optional[str] = Field(default=None, max_length=80)
     message: str = Field(min_length=1, max_length=4000)
+    website: Optional[str] = Field(default="", max_length=200)  # Honeypot field
 
 
 class Enquiry(BaseModel):
@@ -93,6 +95,7 @@ class Enquiry(BaseModel):
 
 class NewsletterCreate(BaseModel):
     email: EmailStr
+    website: Optional[str] = Field(default="", max_length=200)  # Honeypot field
 
 
 @api_router.get("/")
@@ -101,9 +104,12 @@ async def root():
 
 
 @api_router.post("/contact", response_model=Enquiry, status_code=201)
-async def create_enquiry(request: Request, payload: EnquiryCreate):
+async def create_enquiry(request: Request, payload: EnquiryCreate, background_tasks: BackgroundTasks):
     public_form_limiter.check(request, scope="contact")
-    enquiry = Enquiry(**payload.model_dump())
+    if (payload.website or "").strip():
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid submission.")
+    clean_data = payload.model_dump(exclude={"website"})
+    enquiry = Enquiry(**clean_data)
     doc = enquiry.model_dump()
     doc["created_at"] = doc["created_at"].isoformat()
     if getattr(admin_db, "use_mongo", False) and getattr(admin_db, "mongo_db", None) is not None:
@@ -112,6 +118,7 @@ async def create_enquiry(request: Request, payload: EnquiryCreate):
         except Exception:
             pass
     await admin_db.save_enquiry(doc)
+    background_tasks.add_task(send_enquiry_notification, doc.copy())
     return enquiry
 
 
@@ -126,6 +133,8 @@ async def list_enquiries(limit: int = Query(50, ge=1, le=200)):
 @api_router.post("/newsletter", status_code=201)
 async def subscribe(request: Request, payload: NewsletterCreate):
     public_form_limiter.check(request, scope="newsletter")
+    if (payload.website or "").strip():
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid submission.")
     if getattr(admin_db, "use_mongo", False) and getattr(admin_db, "mongo_db", None) is not None:
         try:
             existing = await asyncio.wait_for(db.newsletter.find_one({"email": payload.email}, {"_id": 0}), timeout=1.5)

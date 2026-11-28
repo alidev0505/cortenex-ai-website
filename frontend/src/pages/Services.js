@@ -216,7 +216,7 @@ export default function Services() {
                   <div className={`grid items-center gap-10 lg:grid-cols-2 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
                     <div>
                       <div className="flex items-center gap-4">
-                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#2E9BFF]/25 bg-[#2E9BFF]/10 text-[#2E9BFF]">
+                        <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#2E9BFF]/25 bg-[#2E9BFF]/10 text-[#2E9BFF]">
                           <Icon size={22} strokeWidth={1.8} />
                         </span>
                         <div>
@@ -283,7 +283,7 @@ export default function Services() {
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {PLANS.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.08}>
-                <div className={`bento-card flex h-full flex-col rounded-2xl p-8 ${p.featured ? "border-white/30 bg-gradient-to-b from-white/[0.08] to-white/[0.02] shadow-[0_0_40px_rgba(255,255,255,0.06)]" : ""}`}>
+                <div className={`bento-card flex h-full flex-col rounded-2xl p-6 sm:p-8 ${p.featured ? "border-white/30 bg-gradient-to-b from-white/[0.08] to-white/[0.02] shadow-[0_0_40px_rgba(255,255,255,0.06)]" : ""}`}>
                   {p.featured && (
                     <span className="mb-4 inline-block w-fit rounded-full bg-white px-3 py-1 font-mono2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#03060C] shadow-[0_0_15px_rgba(255,255,255,0.4)]">
                       Flagship

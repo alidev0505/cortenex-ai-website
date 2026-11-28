@@ -49,7 +49,7 @@ function Hero() {
 
             <MaskedLines
               delayStart={0.25}
-              className="mt-6 font-display text-3xl sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold leading-[1.08] tracking-tight text-white"
+              className="mt-6 font-display text-[1.7rem] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold leading-[1.12] sm:leading-[1.08] tracking-tight text-white"
               lines={[
                 <>AI that ships into</>,
                 <>your business, not</>,
@@ -150,7 +150,7 @@ function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.9 }}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 pointer-events-none"
+        className="hidden sm:flex absolute bottom-6 left-1/2 z-10 -translate-x-1/2 pointer-events-none"
       >
         <div className="flex flex-col items-center gap-2">
           <span className="font-mono2 text-[11px] uppercase tracking-[0.3em] text-slate-500">scroll</span>
@@ -203,7 +203,7 @@ function ServicesBento() {
                     <h3 className="mt-5 font-display text-xl font-semibold tracking-tight sm:text-2xl">{s.title}</h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{s.desc.split("—")[0]}</p>
                   </div>
-                  <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-[#2E9BFF] opacity-0 transition-all duration-300 group-hover:opacity-100">
+                  <div className="mt-5 flex items-center gap-1.5 text-sm font-semibold text-[#2E9BFF] opacity-100 sm:opacity-0 transition-all duration-300 group-hover:opacity-100">
                     Explore <ArrowUpRight size={14} />
                   </div>
                 </Link>
@@ -358,7 +358,7 @@ function Testimonial() {
 
       <div className="relative mx-auto max-w-4xl px-6 sm:px-10">
         <Reveal>
-          <div className="rounded-3xl border border-white/20 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-8 sm:p-12 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <div className="rounded-3xl border border-white/20 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-5 sm:p-12 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00F2FE]/30 bg-[#00F2FE]/10 px-3.5 py-1 text-[11px] font-mono2 uppercase tracking-[0.18em] text-[#00F2FE]">
                 <Zap size={12} /> AI Automation in Production
@@ -368,7 +368,7 @@ function Testimonial() {
             <svg viewBox="0 0 48 48" className="h-10 w-10 text-white/80" fill="currentColor" aria-hidden="true">
               <path d="M10 34c-3 0-6-3-6-8 0-8 6-14 13-16l1 3c-4 2-7 5-7 9h3c3 0 5 2 5 6s-3 6-6 6zm22 0c-3 0-6-3-6-8 0-8 6-14 13-16l1 3c-4 2-7 5-7 9h3c3 0 5 2 5 6s-3 6-6 6z" />
             </svg>
-            <blockquote className="mt-6 font-display text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
+            <blockquote className="mt-6 font-display text-xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
               "Cortenex turned our biggest operational bottleneck into our greatest competitive advantage. We automated our entire product listing and catalog pipeline end-to-end saving 94% of manual effort and publishing collections 10x faster with zero errors."
             </blockquote>
             <cite className="mt-6 block text-sm not-italic text-slate-300">
