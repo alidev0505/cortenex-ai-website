@@ -113,7 +113,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-start gap-4 border-t border-[#2E9BFF]/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <span data-testid="footer-copyright">© {new Date().getFullYear()} Cortenex AI. All rights reserved.</span>
+          <span data-testid="footer-copyright">© 2022 Cortenex AI. All rights reserved.</span>
           <div className="flex items-center gap-2">
             <span className="font-mono2 text-[10px] uppercase tracking-[0.18em] text-slate-500 mr-1 hidden sm:inline">Connect:</span>
             <SocialIconRow size={14} />
