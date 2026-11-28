@@ -45,6 +45,7 @@ export default function Contact() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [seoConfig, setSeoConfig] = useState(null);
   const formStartedRef = useRef(false);
 
@@ -65,7 +66,7 @@ export default function Contact() {
           setSeoConfig(data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -74,17 +75,20 @@ export default function Contact() {
   const set = (k) => (e) => {
     markFormStarted();
     setErrorMsg("");
+    setFieldErrors((prev) => (prev[k] ? { ...prev, [k]: "" } : prev));
     setForm((f) => ({ ...f, [k]: e.target.value }));
   };
   const setDirect = (k, v) => {
     markFormStarted();
     setErrorMsg("");
+    setFieldErrors((prev) => (prev[k] ? { ...prev, [k]: "" } : prev));
     setForm((f) => ({ ...f, [k]: v }));
   };
 
   const toggleNeed = (n) => {
     markFormStarted();
     setErrorMsg("");
+    setFieldErrors((prev) => (prev.need ? { ...prev, need: "" } : prev));
     setForm((f) => {
       const exists = f.selectedNeeds.includes(n);
       const updated = exists
@@ -104,9 +108,55 @@ export default function Contact() {
     });
   };
 
+  const validateForm = () => {
+    const errors = {};
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedCompany = form.company.trim();
+    const trimmedMessage = form.message.trim();
+    const needValue = (form.need || form.selectedNeeds.join(", ")).trim();
+
+    if (!trimmedName) {
+      errors.name = "Please enter your name.";
+    } else if (trimmedName.length > 120) {
+      errors.name = "Name must be 120 characters or fewer.";
+    }
+
+    if (!trimmedEmail) {
+      errors.email = "Please enter your work email.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errors.email = "Please enter a valid email address.";
+    }
+
+    if (trimmedCompany.length > 160) {
+      errors.company = "Company name must be 160 characters or fewer.";
+    }
+
+    if (needValue.length > MAX_NEED_LEN) {
+      errors.need = "Selected services must be 120 characters or fewer.";
+    }
+
+    if (!trimmedMessage) {
+      errors.message = "Please describe your project details.";
+    } else if (trimmedMessage.length > 4000) {
+      errors.message = "Project details must be 4,000 characters or fewer.";
+    }
+
+    return errors;
+  };
+
   const submit = async (e) => {
     e.preventDefault();
+    if (busy) return;
     setErrorMsg("");
+    const clientErrors = validateForm();
+    if (Object.keys(clientErrors).length > 0) {
+      setFieldErrors(clientErrors);
+      setErrorMsg("Please review the highlighted fields below.");
+      return;
+    }
+
+    setFieldErrors({});
     const needValue = (form.need || form.selectedNeeds.join(", ")).slice(0, MAX_NEED_LEN);
     setBusy(true);
     try {
@@ -128,14 +178,37 @@ export default function Contact() {
       toast.success("Message sent — an engineer will reply within 24 hours.");
     } catch (err) {
       const detail = err?.response?.data?.detail;
-      const msg =
-        (typeof detail === "string" ? detail : null) ||
-        (Array.isArray(detail) ? detail.map((d) => d.msg).join("; ") : null) ||
-        (err?.code === "ECONNABORTED"
-          ? "Server took too long to respond (waking up). Your details are preserved — please click Send again."
-          : "Could not submit your message right now. Your details are preserved — please try again or message us on WhatsApp.");
-      setErrorMsg(msg);
-      toast.error(msg);
+      if (Array.isArray(detail)) {
+        const parsedFields = {};
+        const messages = [];
+        detail.forEach((d) => {
+          const field = Array.isArray(d?.loc) ? d.loc[d.loc.length - 1] : null;
+          const cleanMsg =
+            field === "email"
+              ? "Please enter a valid email address."
+              : field === "name"
+                ? "Please enter your name (1–120 characters)."
+                : field === "message"
+                  ? "Please enter project details (1–4,000 characters)."
+                  : d?.msg || "Please check this field.";
+          if (field && typeof field === "string") {
+            parsedFields[field] = cleanMsg;
+          }
+          messages.push(cleanMsg);
+        });
+        setFieldErrors(parsedFields);
+        const combined = messages[0] || "Please review the highlighted fields.";
+        setErrorMsg(combined);
+        toast.error(combined);
+      } else {
+        const msg =
+          (typeof detail === "string" ? detail : null) ||
+          (err?.code === "ECONNABORTED"
+            ? "Server took too long to respond (waking up). Your details are preserved — please click Send again."
+            : "Could not submit your message right now. Your details are preserved — please try again or message us on WhatsApp.");
+        setErrorMsg(msg);
+        toast.error(msg);
+      }
     } finally {
       setBusy(false);
     }
@@ -214,7 +287,7 @@ export default function Contact() {
                     try {
                       const { trackCroEvent } = require("../lib/croTracker");
                       trackCroEvent("whatsapp_click", "contact-whatsapp-card");
-                    } catch {}
+                    } catch { }
                   }}
                   className="bento-card group flex items-center gap-4 rounded-2xl p-6 transition-all duration-300 hover:border-[#00F2FE]/40 hover:bg-[#081226]/80"
                   data-testid="contact-whatsapp-card"
@@ -350,17 +423,28 @@ export default function Contact() {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={submit} className="space-y-6 pb-4 sm:pb-0" data-testid="contact-form">
-                    {/* Honeypot field for bot filtering */}
+                  <form onSubmit={submit} noValidate className="space-y-6 pb-4 sm:pb-0" data-testid="contact-form">
+                    {/* Honeypot field for bot filtering (non-autofillable name/attributes) */}
                     <input
                       type="text"
-                      name="website"
+                      id="contact_hp_check"
+                      name="contact_hp_check"
                       value={form.website}
                       onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))}
                       tabIndex={-1}
-                      autoComplete="off"
+                      autoComplete="new-password"
+                      data-lpignore="true"
+                      data-1p-ignore="true"
+                      data-form-type="other"
                       aria-hidden="true"
-                      className="sr-only"
+                      style={{
+                        position: "absolute",
+                        left: "-9999px",
+                        width: "1px",
+                        height: "1px",
+                        opacity: 0,
+                        pointerEvents: "none",
+                      }}
                     />
                     {errorMsg && (
                       <div
@@ -379,10 +463,16 @@ export default function Contact() {
                           required
                           value={form.name}
                           onChange={set("name")}
-                          className={inputCls}
+                          aria-invalid={Boolean(fieldErrors.name)}
+                          className={`${inputCls} ${fieldErrors.name ? "border-red-500/60 focus:border-red-400" : ""}`}
                           placeholder="Ali Khan"
                           data-testid="contact-name-input"
                         />
+                        {fieldErrors.name && (
+                          <span role="alert" className="mt-1.5 block text-xs text-red-300" data-testid="contact-name-error">
+                            {fieldErrors.name}
+                          </span>
+                        )}
                       </label>
                       <label className="block">
                         <span className="mb-2 block font-mono2 text-[11px] uppercase tracking-[0.18em] text-slate-400">Work email *</span>
@@ -391,10 +481,16 @@ export default function Contact() {
                           type="email"
                           value={form.email}
                           onChange={set("email")}
-                          className={inputCls}
+                          aria-invalid={Boolean(fieldErrors.email)}
+                          className={`${inputCls} ${fieldErrors.email ? "border-red-500/60 focus:border-red-400" : ""}`}
                           placeholder="ali@company.com"
                           data-testid="contact-email-input"
                         />
+                        {fieldErrors.email && (
+                          <span role="alert" className="mt-1.5 block text-xs text-red-300" data-testid="contact-email-error">
+                            {fieldErrors.email}
+                          </span>
+                        )}
                       </label>
                     </div>
 
@@ -403,10 +499,16 @@ export default function Contact() {
                       <input
                         value={form.company}
                         onChange={set("company")}
-                        className={inputCls}
+                        aria-invalid={Boolean(fieldErrors.company)}
+                        className={`${inputCls} ${fieldErrors.company ? "border-red-500/60 focus:border-red-400" : ""}`}
                         placeholder="Company name"
                         data-testid="contact-company-input"
                       />
+                      {fieldErrors.company && (
+                        <span role="alert" className="mt-1.5 block text-xs text-red-300" data-testid="contact-company-error">
+                          {fieldErrors.company}
+                        </span>
+                      )}
                     </label>
 
                     {/* Interactive Clickable Service Selection Pills (Multi-Select Supported) */}
@@ -427,11 +529,10 @@ export default function Contact() {
                               type="button"
                               key={n}
                               onClick={() => toggleNeed(n)}
-                              className={`rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 active:scale-95 ${
-                                active
+                              className={`rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 active:scale-95 ${active
                                   ? "border-[#00F2FE] bg-[#00F2FE]/15 text-[#00F2FE] shadow-[0_0_15px_rgba(0,242,254,0.25)] font-semibold"
                                   : "border-white/15 bg-white/[0.03] text-slate-300 hover:border-white/35 hover:text-white"
-                              }`}
+                                }`}
                             >
                               {active ? `✓ ${n}` : n}
                             </button>
@@ -458,11 +559,10 @@ export default function Contact() {
                               type="button"
                               key={b}
                               onClick={() => setDirect("budget", b)}
-                              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 ${
-                                active
+                              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 ${active
                                   ? "border-white bg-white text-[#03060C] shadow-[0_0_15px_rgba(255,255,255,0.3)] font-semibold"
                                   : "border-white/15 bg-white/[0.03] text-slate-400 hover:border-white/30 hover:text-white"
-                              }`}
+                                }`}
                             >
                               {b}
                             </button>
@@ -478,10 +578,16 @@ export default function Contact() {
                         rows={4}
                         value={form.message}
                         onChange={set("message")}
-                        className={`${inputCls} resize-none`}
+                        aria-invalid={Boolean(fieldErrors.message)}
+                        className={`${inputCls} resize-none ${fieldErrors.message ? "border-red-500/60 focus:border-red-400" : ""}`}
                         placeholder="Briefly describe what you are looking to build, any existing systems you use, and what success looks like."
                         data-testid="contact-message-input"
                       />
+                      {fieldErrors.message && (
+                        <span role="alert" className="mt-1.5 block text-xs text-red-300" data-testid="contact-message-error">
+                          {fieldErrors.message}
+                        </span>
+                      )}
                     </label>
 
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">

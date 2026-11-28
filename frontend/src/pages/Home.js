@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Zap, Bot, Sparkles, TrendingUp, Eye, Code2 } from "lucide-react";
+import { ArrowUpRight, Zap, Bot, Sparkles, TrendingUp, Eye, Code2, PlayCircle, ShieldCheck } from "lucide-react";
 import { MaskedLines, Reveal, EASE } from "../components/Reveal";
 import ParticleHero from "../components/ParticleHero";
 import NeuralCore from "../components/NeuralCore";
@@ -10,6 +10,7 @@ import ScrollSequence from "../components/ScrollSequence";
 import StoryChapter from "../components/StoryChapter";
 import CtaBanner from "../components/CtaBanner";
 import SEO from "../components/SEO";
+import { trackCroEvent } from "../lib/croTracker";
 import { MOTION_BLOCKS, MOTION_VARIANTS, VIDEO_TO_MOTION } from "../components/motion";
 import { SERVICES, CASES, PROCESS, VIDEOS } from "../data/content";
 import { slugify } from "../data/caseDetails";
@@ -229,7 +230,7 @@ function WorkSpotlight() {
           setCases(data.projects);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -326,21 +327,40 @@ function WorkSpotlight() {
 
 function ProcessStrip() {
   return (
-    <section className="py-24 sm:py-32" data-testid="process-strip">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+    <section
+      className="relative border-t border-[#2E9BFF]/10 bg-[#040914] py-20 sm:py-28"
+      data-testid="process-strip"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <Reveal>
-          <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          <div className="mb-3 font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#00F2FE]">
+            Delivery cadence
+          </div>
+          <h2 className="max-w-2xl font-display text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             A short path from question to production
           </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
+            From initial metric alignment to a monitored production system, every stage has a clear milestone.
+          </p>
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:gap-px sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#2E9BFF]/10 sm:bg-[#2E9BFF]/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:gap-px sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#2E9BFF]/15 sm:bg-[#2E9BFF]/15 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS.map((p, i) => (
-            <Reveal key={p.step} delay={i * 0.08} className="rounded-2xl bg-[#060C18] p-7 sm:rounded-none border border-[#2E9BFF]/10 sm:border-0">
-              <div className="font-mono2 text-xs text-[#2E9BFF]">{p.step}</div>
-              <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight">{p.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.desc}</p>
-              <div className="mt-4 inline-block rounded-full border border-[#2E9BFF]/25 px-3 py-1 font-mono2 text-[11px] uppercase tracking-[0.18em] text-slate-400">
-                {p.time}
+            <Reveal
+              key={p.step}
+              delay={i * 0.08}
+              className="flex h-full flex-col justify-between rounded-2xl border border-[#2E9BFF]/15 bg-[#060C18] p-6 sm:rounded-none sm:border-0 sm:p-7"
+            >
+              <div>
+                <div className="font-mono2 text-xs font-semibold text-[#2E9BFF]">{p.step}</div>
+                <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                  {p.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.desc}</p>
+              </div>
+              <div className="mt-6">
+                <span className="inline-block rounded-full border border-[#2E9BFF]/25 bg-[#2E9BFF]/5 px-3 py-1 font-mono2 text-[11px] uppercase tracking-[0.18em] text-slate-300">
+                  {p.time}
+                </span>
               </div>
             </Reveal>
           ))}
@@ -381,6 +401,90 @@ function Testimonial() {
   );
 }
 
+function LaunchOffer() {
+  return (
+    <section
+      className="relative overflow-hidden border-t border-[#2E9BFF]/15 bg-[#040914] py-20 sm:py-28"
+      data-testid="launch-offer"
+    >
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,242,254,0.09),transparent)] blur-3xl" />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-10">
+        <Reveal>
+          <div className="mx-auto max-w-3xl text-center">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#00F2FE]/30 bg-[#00F2FE]/10 px-3.5 py-1 backdrop-blur-md">
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#00F2FE]" />
+              <span className="font-mono2 text-[11px] uppercase tracking-[0.2em] text-[#00F2FE]">
+                CORTENEX AI LAUNCH OFFER
+              </span>
+            </div>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Experience It Before You Invest.
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-lg">
+              See what AI can do for your business before making a commitment. We help you understand the solution, experience its value and move forward with confidence.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <Reveal delay={0.08} className="h-full">
+            <div
+              className="bento-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8"
+              data-testid="launch-offer-demo"
+            >
+              <div>
+                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#00F2FE]/30 bg-[#00F2FE]/10 text-[#00F2FE]">
+                  <PlayCircle size={22} />
+                </div>
+                <div className="font-mono2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00F2FE]">
+                  FREE PRODUCT DEMO
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  We demonstrate a working version of your proposed solution so you can experience its capabilities and understand how it can help your business.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.16} className="h-full">
+            <div
+              className="bento-card flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8"
+              data-testid="launch-offer-maintenance"
+            >
+              <div>
+                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#2E9BFF]/30 bg-[#2E9BFF]/10 text-[#2E9BFF]">
+                  <ShieldCheck size={22} />
+                </div>
+                <div className="font-mono2 text-xs font-semibold uppercase tracking-[0.18em] text-[#2E9BFF]">
+                  1 MONTH FREE MAINTENANCE
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Get one month of post-launch maintenance and support after your product goes live, helping ensure a smooth start.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.22}>
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/contact"
+              data-testid="launch-offer-cta"
+              onClick={() => trackCroEvent("discovery_call_click", "launch-offer-cta")}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-[#03060C] shadow-[0_0_30px_rgba(255,255,255,0.35)] transition-all duration-300 hover:bg-slate-100 hover:shadow-[0_0_45px_rgba(255,255,255,0.65)] hover:scale-[1.02] active:scale-95"
+            >
+              Book Your Free Demo
+              <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [seoConfig, setSeoConfig] = useState(null);
 
@@ -394,7 +498,7 @@ export default function Home() {
           setSeoConfig(data);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       isMounted = false;
     };
@@ -434,10 +538,10 @@ export default function Home() {
     "sameAs": globalSeo.social_links
       ? Object.values(globalSeo.social_links).filter(Boolean)
       : [
-          "https://www.linkedin.com/company/cortenex-ai/",
-          "https://github.com/aicortenex-cell",
-          "https://twitter.com/cortenexai"
-        ]
+        "https://www.linkedin.com/company/cortenex-ai/",
+        "https://github.com/aicortenex-cell",
+        "https://twitter.com/cortenexai"
+      ]
   };
 
   return (
@@ -462,6 +566,7 @@ export default function Home() {
       <ProcessStrip />
       <ScrollSequence />
       <Testimonial />
+      <LaunchOffer />
       <CtaBanner />
     </main>
   );
