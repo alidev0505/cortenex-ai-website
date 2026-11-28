@@ -1,0 +1,188 @@
+{
+  "project_name": "Cortenex AI - Premium Applied AI Engineering Studio Portfolio",
+  "app_type": "marketing_site / premium portfolio",
+  "theme": "Dark, Cinematic, Technical Precision, Awwwards Site-of-the-Day Style",
+  "brand_identity": {
+    "company_name": "Cortenex AI",
+    "tagline": "Applied AI Engineering Studio",
+    "mission": "Engineering frontier AI systems, autonomous agents, and enterprise machine learning infrastructure that redefines high-performance digital architecture.",
+    "logo_concept": "Cortenex rounded square mark with 3 connected nodes radiating intelligent network energy",
+    "visual_tone": "Cinematic dark tech, Swiss precision, high tension, architectural grid contrast"
+  },
+  "typography": {
+    "headline_font": "Bricolage Grotesque, sans-serif (Display / Impact Headings)",
+    "body_font": "Instrument Sans, sans-serif (Clean UI & Technical Content)",
+    "mono_font": "JetBrains Mono, monospace (Code, Stats, Labels, HUD overlays)",
+    "font_imports": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    ],
+    "scale": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight",
+      "h3_card": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "subtitle": "text-base sm:text-lg lg:text-xl text-slate-400 font-normal leading-relaxed",
+      "label_eyebrow": "text-xs uppercase tracking-[0.2em] font-mono text-indigo-400",
+      "body": "text-sm sm:text-base text-slate-300 leading-relaxed",
+      "mono_data": "font-mono text-xs sm:text-sm tracking-wider"
+    }
+  },
+  "colors": {
+    "background_primary": "#03060C",
+    "background_secondary": "#080E1A",
+    "background_card": "#0B132B",
+    "background_card_hover": "#101B3D",
+    "border_subtle": "rgba(82, 120, 255, 0.12)",
+    "border_glow": "rgba(82, 120, 255, 0.4)",
+    "electric_blue": "#5278FF",
+    "electric_blue_glow": "rgba(82, 120, 255, 0.25)",
+    "mint_accent": "#00F2FE",
+    "emerald_accent": "#10B981",
+    "text_primary": "#F8FAFC",
+    "text_secondary": "#94A3B8",
+    "text_muted": "#64748B",
+    "dark_glass": "rgba(3, 6, 12, 0.75)",
+    "gradient_hero_overlay": "linear-gradient(180deg, rgba(3, 6, 12, 0.3) 0%, rgba(3, 6, 12, 0.8) 70%, #03060C 100%)",
+    "gradient_accent": "linear-gradient(135deg, #5278FF 0%, #00F2FE 100%)",
+    "gradient_card_border": "linear-gradient(135deg, rgba(82,120,255,0.3) 0%, rgba(0,242,254,0.1) 100%)"
+  },
+  "pages_and_navigation": {
+    "navigation_structure": [
+      { "label": "Home", "path": "/" },
+      { "label": "Services", "path": "/services" },
+      { "label": "Work", "path": "/work" },
+      { "label": "About", "path": "/about" },
+      { "label": "Contact", "path": "/contact" }
+    ],
+    "header_spec": "Fixed top nav with backdrop-blur-xl bg-[#03060C]/80 border-b border-[#5278FF]/15 z-50 px-6 sm:px-12 py-4 flex items-center justify-between",
+    "footer_spec": "Dark cinematic layout with newsletter subscription form, rapid site map, social links, contact coordinates, copyright notice, and live system status pill."
+  },
+  "key_sections": {
+    "home_page": [
+      "Hero section with kinetic headline masked line-by-line reveal animation, interactive 3D particle canvas / glowing node grid, CTA buttons, live metrics HUD",
+      "Editorial Ribbon Marquee with slow smooth velocity ('AUTONOMOUS AGENTS • GENERATIVE ARCHITECTURE • NEURAL NETWORKS • COMPUTER VISION • ENTERPRISE ML ENGINE')",
+      "Services Bento Grid (6 core capabilities with subtle glow borders & micro-interactions)",
+      "Featured Case Studies Showcase with interactive metric counters & spotlight video previews",
+      "The Cortenex Engineering Process (4 steps horizontal/vertical interactive stepper)",
+      "Client Testimonials & Industry Impact Carousel",
+      "High-Impact Bottom CTA Banner leading to /contact"
+    ],
+    "services_page": [
+      "Services Hero with category selector and interactive AI stack diagram",
+      "Detailed breakdown of 6 core services: AI Automation, AI Agents, Generative AI, Machine Learning, Computer Vision, Software Development",
+      "Architecture & Technology Stack Grid (PyTorch, LangChain, LlamaIndex, OpenAI, vLLM, TensorRT, CUDA, FastAPI, React)",
+      "Interactive AI Capabilities Assessment Tool / Cost Estimator Teaser"
+    ],
+    "work_page": [
+      "Work Portfolio Hero with live filter tabs (All, Autonomous Agents, Computer Vision, Generative AI, Enterprise ML)",
+      "In-depth Case Studies with key metrics (e.g. 99.4% precision, 10x throughput, $4.2M saved, <50ms latency)",
+      "Interactive Live Demo Preview Modals & Technical Architecture Breakdown"
+    ],
+    "about_page": [
+      "About Hero with mission statement & founding story",
+      "Core Values Grid (Precision Engineering, Zero Friction AI, Mathematical Rigor, Ethical Governance)",
+      "4-Step Engineering Process Timeline",
+      "Leadership Team Grid featuring 5 key leaders with dark portrait cards, social links, and bio drawer",
+      "Interactive Cortenex AI Timeline / Studio Milestones"
+    ],
+    "contact_page": [
+      "Interactive Engineering Inquiry Form with API database storage integration",
+      "Project Budget Selector, Timeline Picker, Tech Scope Checkboxes",
+      "Direct Contact Info (Email, Global Hubs, Security Audit Requests)",
+      "Interactive FAQ Accordion"
+    ]
+  },
+  "leadership_team": [
+    {
+      "name": "Asghar Awan",
+      "role": "Chief Executive Officer (CEO)",
+      "bio": "Pioneering strategic AI transformation and enterprise growth for Fortune 500 partners.",
+      "image_url": "https://images.unsplash.com/photo-1770896689034-770c5d284163?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwzfHx0ZWNoJTIwZXhlY3V0aXZlJTIwcG9ydHJhaXQlMjBkYXJrJTIwYWVzdGhldGljfGVufDB8fHx8MTc5Mzc0NjQ2NHww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "name": "Aliyaan Hassan",
+      "role": "Chief Revenue Officer (CRO)",
+      "bio": "Scaling global commercial deployment and strategic technology partnerships.",
+      "image_url": "https://images.unsplash.com/photo-1762274673430-f6ca404104d1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHw0fHx0ZWNoJTIwZXhlY3V0aXZlJTIwcG9ydHJhaXQlMjBkYXJrJTIwYWVzdGhldGljfGVufDB8fHx8MTc5Mzc0NjQ2NHww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "name": "Abdullah Soomro",
+      "role": "Chief AI Officer (CAIO)",
+      "bio": "Leading state-of-the-art LLM fine-tuning, autonomous agent swarm architectures, and neural research.",
+      "image_url": "https://images.unsplash.com/photo-1697822857100-9fc9e1a4de44?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwyfHx0ZWNoJTIwZXhlY3V0aXZlJTIwcG9ydHJhaXQlMjBkYXJrJTIwYWVzdGhldGljfGVufDB8fHx8MTc5Mzc0NjQ2NHww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "name": "Ali Zaib",
+      "role": "Chief Technology Officer (CTO)",
+      "bio": "Architecting ultra-low latency distributed ML infrastructure, CUDA acceleration, and cloud native AI ops.",
+      "image_url": "https://images.unsplash.com/photo-1762274674115-a511e3d3c688?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHx0ZWNoJTIwZXhlY3V0aXZlJTIwcG9ydHJhaXQlMjBkYXJrJTIwYWVzdGhldGljfGVufDB8fHx8MTc5Mzc0NjQ2NHww&ixlib=rb-4.1.0&q=85"
+    },
+    {
+      "name": "Sarfaraz Korejo",
+      "role": "Chief Marketing Officer (CMO)",
+      "bio": "Crafting global developer relations, high-density brand narratives, and AI ecosystem positioning.",
+      "image_url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxkYXJrJTIwdGVjaCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzkzNzQ2NDU3fDA&ixlib=rb-4.1.0&q=85"
+    }
+  ],
+  "media_and_assets": {
+    "background_textures": [
+      {
+        "category": "neural_mesh",
+        "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxkYXJrJTIwdGVjaCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzkzNzQ2NDU3fDA&ixlib=rb-4.1.0&q=85",
+        "usage": "Hero background canvas overlay & section breaks"
+      },
+      {
+        "category": "glowing_particle_wave",
+        "url": "https://images.unsplash.com/photo-1758073519996-6d3c63b4922c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHw0fHxkYXJrJTIwdGVjaCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzkzNzQ2NDU3fDA&ixlib=rb-4.1.0&q=85",
+        "usage": "Services section visual anchor & CTA backdrop"
+      },
+      {
+        "category": "abstract_fluid_data",
+        "url": "https://images.unsplash.com/photo-1597773150796-e5c14ebecbf5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHxfHxkYXJrJTIwdGVjaCUyMGFydGlmaWNpYWwlMjBpbnRlbGxpZ2VuY2UlMjBhYnN0cmFjdCUyMGJsdWV8ZW58MHx8fHwxNzkzNzQ2NDU3fDA&ixlib=rb-4.1.0&q=85",
+        "usage": "Work case study card backgrounds & modal previews"
+      }
+    ],
+    "cinematic_video_placeholders": [
+      { "tag": "microchip_close_up", "title": "Hardware ML Acceleration", "aspect": "16:9" },
+      { "tag": "code_running_screen", "title": "Autonomous Agent Logic Streams", "aspect": "16:9" },
+      { "tag": "3d_database_light", "title": "Distributed Vector Database Indexing", "aspect": "16:9" },
+      { "tag": "sphere_of_dots", "title": "Global Neural Model Convergence", "aspect": "1:1" },
+      { "tag": "fingerprint_login", "title": "Enterprise Security & Governance Layer", "aspect": "1:1" },
+      { "tag": "woman_working_computer", "title": "Human-in-the-loop AI Operations", "aspect": "16:9" }
+    ]
+  },
+  "motion_and_interactions": {
+    "hero_animation": "Masked line-by-line reveal using Framer Motion with clip-path or staggerChildren (0.15s offset per line) + scale-up entrance",
+    "scroll_behavior": "Lenis smooth scroll integration with customized inertia for cinematic weight",
+    "bento_grid_hover": "3D subtle tilt effect + glowing border tracing beam on hover with scale-102 transform",
+    "marquee": "Infinite CSS / Framer Motion ticker with low-contrast monochrome text and wide gaps",
+    "micro_interactions": "All buttons have hover scale, glow highlight ring, active press shrink, and clear hover focus states"
+  },
+  "database_and_api": {
+    "contact_form": {
+      "endpoint": "/api/contact",
+      "method": "POST",
+      "fields": ["name", "email", "company", "service_interest", "budget_range", "message"],
+      "action": "Stores inquiries into SQLite database backend with timestamp and notification status"
+    },
+    "newsletter_signup": {
+      "endpoint": "/api/newsletter",
+      "method": "POST",
+      "fields": ["email"],
+      "action": "Stores subscriber emails with instant feedback toast via Sonner"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Ensure Lenis smooth scrolling or Framer Motion scroll triggers are properly initialized without causing layout shift.",
+    "Add data-testid to every interactive button, input, tab, link, select, and form element across all 5 pages.",
+    "Do NOT use generic white backgrounds or standard light mode styling. Keep the deep #03060C dark cinematic theme consistent throughout.",
+    "Build custom interactive components for the 6 core services and case study metric cards.",
+    "Verify contact form submit sends POST request to backend and displays success notification using Sonner toast.",
+    "Integrate responsive mobile navbar with animated slide-over menu and clear touch targets."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "testing_requirement": "All interactive and key informational elements MUST include a data-testid attribute formatted in kebab-case (e.g., data-testid='contact-submit-btn', data-testid='nav-services-link').",
+    "color_discipline": "Strictly adhere to the dark palette. Never set white backgrounds. Maintain WCAG contrast with #F8FAFC text over dark surfaces.",
+    "toast_library": "Use Sonner for toasts located in /app/src/components/ui/sonner.js",
+    "layout": "Use generous spacing (p-8, p-12, py-20, py-32). Maintain strict alignment in bento grids and direct child rules for grid wrappers."
+  }
+}

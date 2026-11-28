@@ -1,0 +1,31 @@
+# -----------------------------------------------------------------------------
+# Cortenex AI — Backend Git Ignore
+# -----------------------------------------------------------------------------
+
+# Secrets & Environment
+.env
+.env.*
+*.env
+
+# Local Database Stores & Backups (Contains customer enquiries & password hashes)
+data/*.json
+!data/admin_store.example.json
+data/backups/
+*.dump
+*.sql
+*.sqlite3
+*.db
+
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

@@ -1,0 +1,68 @@
+# -----------------------------------------------------------------------------
+# Cortenex AI — Complete Security & Production Git Ignore
+# -----------------------------------------------------------------------------
+
+# 1. Environment Variables & Secrets (CRITICAL)
+.env
+.env.*
+*.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.staging
+
+# 2. Database Files, Private Store & Backups (CRITICAL - Customer Data & Hashes)
+backend/data/*.json
+!backend/data/admin_store.example.json
+backend/data/backups/
+backups/
+*.dump
+*.sql
+*.sqlite3
+*.db
+
+# 3. Dependencies & Virtual Environments
+node_modules/
+backend/venv/
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# 4. Production Builds, Bundles & Caches
+frontend/build/
+build/
+dist/
+.cache/
+.parcel-cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+
+# 5. Logs & Agent Scratch Directories
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+scratch/
+memory/
+tmp/
+temp/
+.system_generated/
+
+# 6. Operating System & IDE Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

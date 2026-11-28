@@ -1,0 +1,88 @@
+{
+  "admin_users": [
+    {
+      "id": "admin-1",
+      "username": "admin",
+      "email": "admin@cortenexai.com",
+      "password_hash": "dummy_salt$dummy_hash_for_development_template",
+      "role": "superadmin",
+      "created_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "admin_projects": [],
+  "seo_settings": {
+    "global": {
+      "website_name": "Cortenex AI — Autonomous Enterprise Systems",
+      "default_title": "Cortenex AI — AI Automation, Agents & Custom Software | Karachi, Pakistan",
+      "default_description": "Cortenex AI builds production-ready AI automation systems, intelligent AI agents, generative AI, custom software, and responsive websites for businesses worldwide. Based in Karachi, Pakistan. Serving clients globally.",
+      "canonical_domain": "https://cortenexai.com",
+      "default_og_image": "https://cortenexai.com/og-image.png",
+      "twitter_card_type": "summary_large_image",
+      "org_name": "Cortenex AI",
+      "org_description": "AI automation, AI agents, generative AI, custom software and website development company based in Karachi, Pakistan.",
+      "org_logo_url": "https://cortenexai.com/favicon.svg",
+      "social_links": [
+        "https://www.linkedin.com/company/cortenex-ai/",
+        "https://github.com/aicortenex-cell",
+        "https://www.instagram.com/cortenexai/",
+        "https://www.threads.com/@cortenexai",
+        "https://www.pinterest.com/cortenexai/"
+      ]
+    },
+    "pages": {
+      "home": {
+        "title": "Cortenex AI — AI Automation, Agents & Custom Software | Karachi, Pakistan",
+        "description": "Cortenex AI builds production-ready AI automation systems, intelligent AI agents, generative AI, custom software, and responsive websites for businesses worldwide. Based in Karachi, Pakistan. Serving clients globally.",
+        "canonical": "/",
+        "focus_keyword": "AI automation Karachi",
+        "og_title": "Cortenex AI — AI Automation, Agents & Custom Software",
+        "og_description": "We design, build and run AI automation, AI agents, generative AI and custom software for companies that need results they can measure. Karachi, Pakistan. Serving clients worldwide.",
+        "og_image": "",
+        "robots": "index, follow"
+      },
+      "services": {
+        "title": "AI Automation, Agents, Custom Software & Websites — Cortenex AI",
+        "description": "Explore Cortenex AI services: AI automation workflows, autonomous AI agents, custom web & software development, and modern responsive websites. Fixed scopes, verified ROI.",
+        "canonical": "/services",
+        "focus_keyword": "AI automation services Karachi",
+        "og_title": "AI Automation, Agents & Custom Software Services — Cortenex AI",
+        "og_description": "Fixed scopes, production-grade delivery, and clear ROI. Discover our four core practice areas.",
+        "og_image": "",
+        "robots": "index, follow"
+      },
+      "work": {
+        "title": "Case Studies & Production AI Systems — Cortenex AI Portfolio",
+        "description": "Browse production AI automation systems, computer vision models, autonomous agents, and enterprise web applications delivered by Cortenex AI. Verified business impact.",
+        "canonical": "/work",
+        "focus_keyword": "AI portfolio case studies",
+        "og_title": "Cortenex AI Case Studies & Proven Work",
+        "og_description": "Production systems delivering measurable commercial ROI for enterprise clients worldwide.",
+        "og_image": "",
+        "robots": "index, follow"
+      },
+      "about": {
+        "title": "About Cortenex AI — Elite AI & Software Engineering Studio | Karachi",
+        "description": "Cortenex AI is an elite AI systems and software engineering studio headquartered in Karachi, Pakistan, serving enterprise clients worldwide. Learn our principles, tech stack, and engineering team.",
+        "canonical": "/about",
+        "focus_keyword": "about Cortenex AI Karachi",
+        "og_title": "About Cortenex AI — Engineering Studio Karachi",
+        "og_description": "Autonomous workflows, predictive intelligence, and bespoke web platforms built for durability and ROI.",
+        "og_image": "",
+        "robots": "index, follow"
+      },
+      "contact": {
+        "title": "Contact Cortenex AI — Build Your AI System | Scope & Consultation",
+        "description": "Get in touch with Cortenex AI to scope your project. Discuss AI automation, autonomous agents, generative AI, or custom software. Fast technical scoping within 24 hours.",
+        "canonical": "/contact",
+        "focus_keyword": "contact AI agency Karachi",
+        "og_title": "Contact Cortenex AI — Scope Your Project Today",
+        "og_description": "Fast technical scoping, direct access to engineering leads, and fixed-price proposals.",
+        "og_image": "",
+        "robots": "index, follow"
+      }
+    }
+  },
+  "enquiries": [],
+  "newsletter": []
+}
+
