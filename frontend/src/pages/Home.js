@@ -520,8 +520,8 @@ export default function Home() {
     "@type": "ProfessionalService",
     "name": globalSeo.org_name || globalSeo.organization_name || "Cortenex AI",
     "url": globalSeo.canonical_domain || "https://cortenexai.com",
-    "logo": globalSeo.org_logo_url || globalSeo.organization_logo || "https://cortenexai.com/favicon.svg",
-    "image": ogImage || "https://cortenexai.com/favicon.svg",
+    "logo": globalSeo.org_logo_url || globalSeo.organization_logo || "https://cortenexai.com/android-chrome-512x512.png",
+    "image": ogImage || "https://cortenexai.com/android-chrome-512x512.png",
     "description": globalSeo.org_description || globalSeo.organization_description || description,
     "address": {
       "@type": "PostalAddress",

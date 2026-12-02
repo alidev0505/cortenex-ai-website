@@ -101,7 +101,7 @@ export default function Footer() {
             <h4 className="font-mono2 text-[12px] uppercase tracking-[0.2em] text-slate-500">Get in touch</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li><a href="mailto:hello@cortenexai.com" className="text-slate-400 transition-colors hover:text-white" data-testid="footer-email-link">hello@cortenexai.com</a></li>
-              <li><a href="mailto:cortenexai@gmail.com" className="text-slate-400 transition-colors hover:text-white">cortenexai@gmail.com</a></li>
+              <li><a href="mailto:sales@cortenexai.com" className="text-slate-400 transition-colors hover:text-white">sales@cortenexai.com</a></li>
               <li><a href="https://wa.me/923394092291" target="_blank" rel="noopener noreferrer" onClick={() => trackCroEvent("whatsapp_click", "footer-whatsapp")} className="text-slate-400 transition-colors hover:text-[#00F2FE]">WhatsApp: +92 339 4092291</a></li>
               <li><span className="text-slate-500 text-xs">Karachi, Pakistan</span></li>
               <li><Link to="/contact" className="text-slate-400 transition-colors hover:text-white" data-testid="footer-start-link">Start a project</Link></li>

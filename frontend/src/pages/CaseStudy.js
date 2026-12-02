@@ -111,7 +111,7 @@ function CaseStudyContent({ base, detail, index, nextProject, slug }) {
       "@type": "CreativeWork",
       "headline": base.title,
       "description": pageDescription,
-      "image": socialImage ? (socialImage.startsWith("http") ? socialImage : `https://cortenexai.com${socialImage}`) : "https://cortenexai.com/favicon.svg",
+      "image": socialImage ? (socialImage.startsWith("http") ? socialImage : `https://cortenexai.com${socialImage}`) : "https://cortenexai.com/android-chrome-512x512.png",
       "author": {
         "@type": "Organization",
         "name": "Cortenex AI",
@@ -122,7 +122,7 @@ function CaseStudyContent({ base, detail, index, nextProject, slug }) {
         "name": "Cortenex AI",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://cortenexai.com/favicon.svg"
+          "url": "https://cortenexai.com/android-chrome-512x512.png"
         }
       },
       "mainEntityOfPage": `https://cortenexai.com/work/${projectSlug}`

@@ -19,21 +19,12 @@ const NEEDS = [
   "Other / Custom Scope",
 ];
 
-const BUDGETS = [
-  "Under $15k",
-  "$15k – $50k",
-  "$50k – $100k",
-  "$100k+",
-  "To be scoped",
-];
-
 const INITIAL_FORM = {
   name: "",
   email: "",
   company: "",
   selectedNeeds: ["AI Automation"],
   need: "AI Automation",
-  budget: "To be scoped",
   message: "",
   website: "",
 };
@@ -77,12 +68,6 @@ export default function Contact() {
     setErrorMsg("");
     setFieldErrors((prev) => (prev[k] ? { ...prev, [k]: "" } : prev));
     setForm((f) => ({ ...f, [k]: e.target.value }));
-  };
-  const setDirect = (k, v) => {
-    markFormStarted();
-    setErrorMsg("");
-    setFieldErrors((prev) => (prev[k] ? { ...prev, [k]: "" } : prev));
-    setForm((f) => ({ ...f, [k]: v }));
   };
 
   const toggleNeed = (n) => {
@@ -167,7 +152,6 @@ export default function Contact() {
           email: form.email.trim(),
           company: form.company.trim() || null,
           need: needValue,
-          budget: form.budget,
           message: form.message.trim(),
           website: form.website,
         },
@@ -315,8 +299,8 @@ export default function Contact() {
                       <a href="mailto:hello@cortenexai.com" className="block text-sm font-semibold text-white hover:text-[#00F2FE] transition-colors">
                         hello@cortenexai.com
                       </a>
-                      <a href="mailto:cortenexai@gmail.com" className="block text-sm font-medium text-slate-300 hover:text-[#00F2FE] transition-colors">
-                        cortenexai@gmail.com
+                      <a href="mailto:sales@cortenexai.com" className="block text-sm font-medium text-slate-300 hover:text-[#00F2FE] transition-colors">
+                        sales@cortenexai.com
                       </a>
                     </div>
                   </div>
@@ -365,6 +349,20 @@ export default function Contact() {
                         <ArrowUpRight size={13} className="shrink-0 ml-1 text-slate-500 transition-transform duration-200 group-hover:text-[#00F2FE] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     ))}
+                    <div
+                      data-testid="contact-social-discord"
+                      className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#0B132B] text-slate-300">
+                          <SocialIcon id="discord" size={15} />
+                        </span>
+                        <div className="min-w-0 truncate">
+                          <div className="text-xs font-semibold text-white truncate">Discord</div>
+                          <div className="text-[10px] font-mono2 text-slate-400 truncate">cortenexai</div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -544,31 +542,6 @@ export default function Contact() {
                           ✓ You can describe your custom scope or specific tools in the project details below.
                         </p>
                       )}
-                    </div>
-
-                    {/* Interactive Clickable Budget Selection Pills */}
-                    <div>
-                      <span className="mb-2.5 block font-mono2 text-[11px] uppercase tracking-[0.18em] text-slate-400">
-                        Indicative project budget
-                      </span>
-                      <div className="flex flex-wrap gap-2" role="group" aria-label="Project budget">
-                        {BUDGETS.map((b) => {
-                          const active = form.budget === b;
-                          return (
-                            <button
-                              type="button"
-                              key={b}
-                              onClick={() => setDirect("budget", b)}
-                              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 ${active
-                                  ? "border-white bg-white text-[#03060C] shadow-[0_0_15px_rgba(255,255,255,0.3)] font-semibold"
-                                  : "border-white/15 bg-white/[0.03] text-slate-400 hover:border-white/30 hover:text-white"
-                                }`}
-                            >
-                              {b}
-                            </button>
-                          );
-                        })}
-                      </div>
                     </div>
 
                     <label className="block">
